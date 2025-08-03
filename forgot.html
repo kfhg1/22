@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنشاء حساب - منصة ذكرني</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', sans-serif;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      direction: rtl;
+    }
+    .register-container {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 108, 53, 0.3);
+      width: 360px;
+      text-align: center;
+    }
+    .register-container h2 {
+      color: #006c35;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: right;
+    }
+    label {
+      font-weight: bold;
+      color: #004d24;
+      font-size: 1rem;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: 2px solid #006c35;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+      border-color: #004d24;
+    }
+    button {
+      background-color: #006c35;
+      color: white;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #004d24;
+    }
+    .links {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .links a {
+      color: #006c35;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 6px;
+    }
+    .links a:hover {
+      text-decoration: underline;
+      color: #004d24;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2>إنشاء حساب جديد</h2>
+    <form action="#" method="POST" onsubmit="return validateRegisterForm()">
+      <label for="username">اسم المستخدم</label>
+      <input type="text" id="username" name="username" placeholder="أدخل اسم المستخدم" required />
+
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" name="email" placeholder="example@domain.com" required />
+
+      <label for="password">كلمة المرور</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required />
+
+      <label for="confirm-password">تأكيد كلمة المرور</label>
+      <input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" required />
+
+      <button type="submit">إنشاء الحساب</button>
+    </form>
+
+    <div class="links">
+      <span>هل لديك حساب؟</span>
+      <a href="login.html">تسجيل الدخول</a>
+    </div>
+  </div>
+
+  <script>
+    function validateRegisterForm() {
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+
+      if (!username || !email || !password || !confirmPassword) {
+        alert('يرجى تعبئة جميع الحقول.');
+        return false;
+      }
+
+      if (password !== confirmPassword) {
+        alert('كلمة المرور وتأكيد كلمة المرور غير متطابقين.');
+        return false;
+      }
+
+      // إضافة تحقق لصيغة البريد الإلكتروني إذا أحببت
+
+      return true;
+    }
+  </script>
+</body>
+</html>
